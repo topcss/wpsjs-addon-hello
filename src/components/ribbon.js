@@ -1,5 +1,6 @@
 import Util from './js/util.js'
 import SystemDemo from './js/systemdemo.js'
+import weeklyreport from './js/weeklyreport.js'
 
 //这个函数在整个wps加载项中是第一个执行的
 function OnAddinLoad(ribbonUI) {
@@ -91,11 +92,22 @@ function OnAction(control) {
           currentTime.getHours() + ':' + currentTime.getMinutes() + ':' + currentTime.getSeconds()
         window.Application.OAAssist.WebNotify(
           '这行内容由wps加载项主动送达给业务系统，可以任意自定义, 比如时间值:' +
-            timeStr +
-            '，次数：' +
-            ++WebNotifycount,
+          timeStr +
+          '，次数：' +
+          ++WebNotifycount,
           true
         )
+      }
+      break
+    // 自定义功能
+    case 'btnFormatWeeklyReport':
+      {
+        const doc = window.Application.ActiveDocument;
+        if (!doc) {
+          alert('当前没有打开任何文档');
+          return;
+        }
+        weeklyreport.weeklyFormat();
       }
       break
     default:
@@ -161,6 +173,8 @@ function OnGetLabel(control) {
 function OnNewDocumentApiEvent(doc) {
   alert('新建文件事件响应，取文件名: ' + doc.Name)
 }
+
+
 
 //这些函数是给wps客户端调用的
 export default {
