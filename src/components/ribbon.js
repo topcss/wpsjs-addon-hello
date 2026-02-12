@@ -110,6 +110,36 @@ function OnAction(control) {
         weeklyreport.weeklyFormat();
       }
       break
+    case 'btnAdjustAllTables':
+      {
+        const doc = window.Application.ActiveDocument;
+        if (!doc) {
+          alert('当前没有打开任何文档');
+          return;
+        }
+        weeklyreport.adjustAllTables();
+      }
+      break
+    case 'btnAdjustHeadingLevels':
+      {
+        const doc = window.Application.ActiveDocument;
+        if (!doc) {
+          alert('当前没有打开任何文档');
+          return;
+        }
+        weeklyreport.AdjustHeadingLevels();
+      }
+      break
+    case 'btnRemoveNumberPrefixFromHeadings':
+      {
+        const doc = window.Application.ActiveDocument;
+        if (!doc) {
+          alert('当前没有打开任何文档');
+          return;
+        }
+        weeklyreport.removeNumberPrefixFromHeadings();
+      }
+      break
     default:
       break
   }
